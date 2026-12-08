@@ -100,11 +100,6 @@ jobs:
     steps:
       - checkout
       - yarn_install
-      - run:
-          name: Download Code Climate coverage tool
-          command: |
-            curl -L https://codeclimate.com/downloads/test-reporter/test-reporter-latest-linux-amd64 > ./cc-test-reporter
-            chmod +x ./cc-test-reporter
       - restore_cache:
           keys:
             - bt-nx-build-{{ .Branch }}
@@ -132,7 +127,6 @@ jobs:
             - packages/service/docs/
             - packages/service/dist/
             - packages/web/dist/
-            - cc-test-reporter
 
   test_packages:
     docker:
@@ -145,9 +139,6 @@ jobs:
       - yarn_install
       - attach_workspace:
           at: ./
-      - run:
-          name: Initialize Code Climate
-          command: ./cc-test-reporter before-build
 
       - run:
           name: Run Tests
@@ -160,39 +151,6 @@ jobs:
           path: packages/common/reports/
       - store_test_results:
           path: packages/emails/reports/
-
-      - run:
-          name: Report API coverage
-          working_directory: packages/api/
-          command: |
-            ../../cc-test-reporter format-coverage "coverage/lcov.info" \
-              --add-prefix "packages/api/" \
-              -t lcov \
-              -o "../../api.coverage.json"
-      - run:
-          name: Report Common Lib coverage
-          working_directory: packages/common/
-          command: |
-            ../../cc-test-reporter format-coverage "coverage/lcov.info" \
-              --add-prefix "packages/common/" \
-              -t lcov \
-              -o "../../common.coverage.json"
-      - run:
-          name: Report Email Service coverage
-          working_directory: packages/emails/
-          command: |
-            ../../cc-test-reporter format-coverage "coverage/lcov.info" \
-              --add-prefix "packages/emails/" \
-              -t lcov \
-              -o "../../emails.coverage.json"
-
-      - persist_to_workspace:
-          root: ./
-          paths:
-            - packages/api/coverage/
-            - api.coverage.json
-            - common.coverage.json
-            - emails.coverage.json
 
   test_service:
     docker:
@@ -214,9 +172,6 @@ jobs:
       - yarn_install
       - attach_workspace:
           at: ./
-      - run:
-          name: Initialize Code Climate
-          command: ./cc-test-reporter before-build
       - aws-cli/install
       - run:
           name: Initialize LocalStack
@@ -232,19 +187,6 @@ jobs:
             yarn test --ci
       - store_test_results:
           path: packages/service/reports/
-      - run:
-          name: Report test coverage
-          working_directory: packages/service/
-          command: |
-            ../../cc-test-reporter format-coverage "coverage/lcov.info" \
-              --add-prefix "packages/service/" \
-              -t lcov \
-              -o "../../service.coverage.json" \
-      - persist_to_workspace:
-          root: ./
-          paths:
-            - packages/service/coverage/
-            - service.coverage.json
 
   test_web:
     docker:
@@ -259,29 +201,11 @@ jobs:
       - attach_workspace:
           at: ./
       - run:
-          name: Initialize Code Climate
-          command: ./cc-test-reporter before-build
-      - run:
           name: Run Tests
           command: |
             yarn test --scope=@bottomtime/web --stream -- --runInBand --ci --shard $(($CIRCLE_NODE_INDEX+1))/$CIRCLE_NODE_TOTAL
       - store_test_results:
           path: packages/web/reports/
-      - run:
-          name: Report test coverage
-          working_directory: packages/web/
-          command: |
-            ../../cc-test-reporter format-coverage "coverage/lcov.info" \
-              --add-prefix "packages/web/" \
-              -t lcov \
-              -o "../../web-$CIRCLE_NODE_INDEX.coverage.json" \
-      - persist_to_workspace:
-          root: ./
-          paths:
-            - packages/web/coverage/
-            - web-0.coverage.json
-            - web-1.coverage.json
-            - web-2.coverage.json
 
   test_e2e:
     docker:
@@ -304,22 +228,6 @@ jobs:
           path: ./packages/e2e-tests/test-results/
       - store_artifacts:
           path: ./packages/e2e-tests/test-results/
-
-  report_coverage:
-    docker:
-      - image: cimg/node:22.13
-    resource_class: medium
-    steps:
-      - attach_workspace:
-          at: .
-      - run:
-          name: Initialize Code Climate
-          command: ./cc-test-reporter before-build
-      - run:
-          name: Report coverage
-          command: |
-            ./cc-test-reporter sum-coverage -o codeclimate.json -p 7 *.coverage.json
-            ./cc-test-reporter upload-coverage -i codeclimate.json
 
   docker_e2e:
     docker:
@@ -426,17 +334,12 @@ workflows:
             - bt-postgres-e2e
             - bt-edge-auth
 
-      # 3) Report test coverage
-      - report_coverage:
+      # 3) Deployment (branch dependent)
+      - docker_staging:
           requires:
             - test_packages
             - test_service
             - test_web
-
-      # 4) Deployment (branch dependent)
-      - docker_staging:
-          requires:
-            - report_coverage
             - test_e2e
           context:
             - bt-aws-dev
@@ -454,7 +357,9 @@ workflows:
 
       - docker_production:
           requires:
-            - report_coverage
+            - test_packages
+            - test_service
+            - test_web
             - test_e2e
           context:
             - bt-aws-dev
