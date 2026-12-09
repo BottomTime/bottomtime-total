@@ -4,15 +4,15 @@ exports[`MarkdownViewer component will render markup as HTML 1`] = `
 "<div>
   <!-- eslint-disable-next-line vue/no-v-html -->
   <div class="overflow-x-auto space-y-3">
-    <h1 class="text-2xl font-bold font-title" id="heading">Heading</h1>
-    <h2 class="text-xl font-bold font-title" id="otherheading">Other Heading</h2>
-    <h3 class="text-lg font-bold font-title" id="smallerheading">Smaller heading</h3>
+    <h1 class="text-2xl font-bold font-title">Heading</h1>
+    <h2 class="text-xl font-bold font-title">Other Heading</h2>
+    <h3 class="text-lg font-bold font-title">Smaller heading</h3>
     <ul class="list-disc list-inside pl-2">
       <li>Hi</li>
       <li>Yup</li>
       <li>Nope</li>
     </ul>
-    <p>This paragraph contains some <em>italic</em> text and some <strong>bold</strong> text. Additionally, there is some <del>strikethrough</del> text. 😄</p>
+    <p>This paragraph contains some <em>italic</em> text and some <strong>bold</strong> text. Additionally, there is some <s>strikethrough</s> text. :smile:</p>
     <blockquote class="border-l-4 border-gray-300 pl-4 italic">
       <p>Block quote</p>
     </blockquote>
@@ -28,10 +28,29 @@ exports[`MarkdownViewer component will render markup as HTML 1`] = `
       <li>[ ] Fold clothes</li>
     </ul>
     <p><a class="font-bold text-link underline hover:text-link-hover" href="https://tailwindcss.com">link</a></p>
-    <p>| Heading 1 | Heading 2 |
-      | --- | ---: |
-      | omg | table |
-      | wat | wat |</p>
+    <table class="border-collapse table-fixed rounded-md">
+      <tbody>
+        <tr>
+          <th class="font-title font-bold bg-grey-600 p-2">
+          </th>
+        </tr>
+        <tr class="text-sm bg-grey-500 p-2">
+          <th class="font-title font-bold bg-grey-600 p-2">Heading 1</th>
+          <th class="font-title font-bold bg-grey-600 p-2" style="text-align:right">Heading 2</th>
+        </tr>
+
+      </tbody>
+      <tbody>
+        <tr class="text-sm bg-grey-500 p-2">
+          <td>omg</td>
+          <td style="text-align:right">table</td>
+        </tr>
+        <tr class="text-sm bg-grey-500 p-2">
+          <td>wat</td>
+          <td style="text-align:right">wat</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
   <!--v-if-->
 </div>"

@@ -1,4 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
 import { It, Mock, Times } from 'moq.ts';
 import * as SocketIO from 'socket.io-client';
 
@@ -13,6 +12,7 @@ import {
   ConnectionObserver,
   NotificationsApiClient,
 } from '../../src/client/notifications';
+import mockFetch from '../fetch-mock';
 
 jest.mock('socket.io-client');
 

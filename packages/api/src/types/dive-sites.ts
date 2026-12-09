@@ -45,12 +45,10 @@ export type DiveSiteReviewDTO = z.infer<typeof DiveSiteReviewSchema>;
 export const ListDiveSiteReviewsParamsSchema = z
   .object({
     creator: UsernameSchema,
-    sortBy: z
-      .nativeEnum(DiveSiteReviewsSortBy)
-      .default(DiveSiteReviewsSortBy.Rating),
-    sortOrder: z.nativeEnum(SortOrder).default(SortOrder.Descending),
-    skip: z.coerce.number().int().min(0).default(0),
-    limit: z.coerce.number().int().gt(0).max(200).default(50),
+    sortBy: z.nativeEnum(DiveSiteReviewsSortBy),
+    sortOrder: z.nativeEnum(SortOrder),
+    skip: z.coerce.number().int().min(0),
+    limit: z.coerce.number().int().gt(0).max(200),
   })
   .partial();
 export type ListDiveSiteReviewsParamsDTO = z.infer<
@@ -109,17 +107,17 @@ export const SearchDiveSitesParamsSchema = z
   .object({
     query: z.string().trim().max(200),
     location: GpsCoordinatesSchema,
-    radius: z.coerce.number().gt(0).max(500).default(50),
+    radius: z.coerce.number().gt(0).max(500),
     freeToDive: BooleanString,
     shoreAccess: BooleanString,
     waterType: z.nativeEnum(WaterType),
     rating: RatingRangeSchema,
     difficulty: RatingRangeSchema,
     creator: UsernameSchema,
-    sortBy: z.nativeEnum(DiveSitesSortBy).default(DiveSitesSortBy.Rating),
-    sortOrder: z.nativeEnum(SortOrder).default(SortOrder.Descending),
-    skip: z.coerce.number().int().min(0).default(0),
-    limit: z.coerce.number().int().gt(0).max(500).default(50),
+    sortBy: z.nativeEnum(DiveSitesSortBy),
+    sortOrder: z.nativeEnum(SortOrder),
+    skip: z.coerce.number().int().min(0),
+    limit: z.coerce.number().int().gt(0).max(500),
   })
   .partial();
 export type SearchDiveSitesParamsDTO = z.infer<

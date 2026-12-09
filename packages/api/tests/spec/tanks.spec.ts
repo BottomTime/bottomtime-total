@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   ApiList,
   CreateOrUpdateTankParamsSchema,
@@ -9,6 +7,7 @@ import {
 } from '../../src';
 import { Fetcher } from '../../src/client/fetcher';
 import { TanksApiClient } from '../../src/client/tanks';
+import mockFetch from '../fetch-mock';
 import TestData from '../fixtures/tanks-search-results.json';
 
 const Username = 'testuser';

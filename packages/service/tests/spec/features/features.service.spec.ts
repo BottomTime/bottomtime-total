@@ -1,6 +1,6 @@
 import { Feature } from '@bottomtime/common';
 
-import { IConfigCatClient } from 'configcat-node';
+import { IConfigCatClient } from '@configcat/sdk';
 
 import { FeaturesService } from '../../../src/features';
 import { ConfigCatClientMock } from '../../utils/config-cat-client-mock';

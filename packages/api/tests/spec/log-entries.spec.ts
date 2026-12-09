@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   ApiList,
   BuddyType,
@@ -26,6 +24,7 @@ import {
 } from '../../src';
 import { Fetcher } from '../../src/client/fetcher';
 import { LogEntriesApiClient } from '../../src/client/log-entries';
+import mockFetch from '../fetch-mock';
 import { TestAgencies } from '../fixtures/agencies';
 import DiveSiteTestData from '../fixtures/dive-sites-search-results.json';
 import LogEntryTestData from '../fixtures/log-entries-search-results.json';
@@ -654,7 +653,7 @@ describe('Log entries API client', () => {
     };
     mockFetch.put(
       {
-        url: ``,
+        url: `/api/users/${username}/logbook/${entryId}/signatures/${UserWithEmptyProfile.username}`,
         body: options,
       },
       {

@@ -4,7 +4,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { AuthGuard, PassportStrategy } from '@nestjs/passport';
 
 import { Request } from 'express';
-import { Profile, Strategy } from 'passport-discord';
+import { Profile, Strategy } from 'passport-discord-auth';
 import { URL } from 'url';
 
 import { Config } from '../../config';
@@ -21,9 +21,9 @@ export class DiscordAuthGuard extends AuthGuard('discord') {}
 export class DiscordStrategy extends PassportStrategy(Strategy, 'discord') {
   constructor(@Inject(OAuthService) private readonly oauth: OAuthService) {
     super({
-      clientID: Config.discord.clientId,
-      clientSecret: Config.discord.clientSecret,
-      callbackURL: new URL(
+      clientId: Config.discord.clientId ?? '',
+      clientSecret: Config.discord.clientSecret ?? '',
+      callbackUrl: new URL(
         '/api/auth/discord/callback',
         Config.baseUrl,
       ).toString(),

@@ -59,7 +59,16 @@ export class GlobalErrorFilter implements ExceptionFilter {
     } else if (this.isZodError(exception)) {
       this.log.debug('Zod validation error', exception.issues);
 
-      const details: ValidationErrorDetails = { issues: exception.issues };
+      const details: ValidationErrorDetails = {
+        issues: exception.issues.map(({ code, message, path }) => ({
+          code,
+          message,
+          path: path.filter(
+            (part): part is string | number =>
+              typeof part === 'string' || typeof part === 'number',
+          ),
+        })),
+      };
       response.message = 'Request validation failed';
       response.details = details;
       response.status = 400;

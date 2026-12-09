@@ -1,18 +1,12 @@
 import qs from 'fast-querystring';
-import { ZodType, ZodTypeDef } from 'zod';
+import { ZodType } from 'zod';
 
 import { ErrorResponseSchema } from '../types';
 import { ApiClientOptions } from './api-client-options';
 import { HttpException } from './errors';
 
 export type HttpMethod =
-  | 'GET'
-  | 'HEAD'
-  | 'OPTIONS'
-  | 'POST'
-  | 'PUT'
-  | 'PATCH'
-  | 'DELETE';
+  'GET' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export type SendRequestOptions = {
   body?: unknown;
@@ -52,7 +46,8 @@ export class Fetcher {
     }
 
     if (query) {
-      fullUrl = `${fullUrl}?${qs.stringify(JSON.parse(JSON.stringify(query)))}`;
+      const queryString = qs.stringify(JSON.parse(JSON.stringify(query)));
+      if (queryString) fullUrl = `${fullUrl}?${queryString}`;
     }
 
     return fullUrl;
@@ -60,7 +55,7 @@ export class Fetcher {
 
   private async parseResponseBody<T>(
     res: Response,
-    parser?: ZodType<T, ZodTypeDef, unknown>,
+    parser?: ZodType<T>,
   ): Promise<T> {
     let json: unknown;
 
@@ -104,7 +99,7 @@ export class Fetcher {
   async delete<T>(
     url: string,
     params?: unknown,
-    parser?: ZodType<T, ZodTypeDef, unknown>,
+    parser?: ZodType<T>,
   ): Promise<ApiResponse<T>> {
     const response = await this.sendRequest('DELETE', url, { body: params });
     const data = await this.parseResponseBody<T>(response, parser);
@@ -119,7 +114,7 @@ export class Fetcher {
   async get<T>(
     url: string,
     query?: Record<string, unknown>,
-    parser?: ZodType<T, ZodTypeDef, unknown>,
+    parser?: ZodType<T>,
   ): Promise<ApiResponse<T>> {
     const response = await this.sendRequest('GET', url, { params: query });
     const data = await this.parseResponseBody<T>(response, parser);
@@ -141,7 +136,7 @@ export class Fetcher {
   async patch<T>(
     url: string,
     params?: unknown,
-    parser?: ZodType<T, ZodType, unknown>,
+    parser?: ZodType<T>,
   ): Promise<ApiResponse<T>> {
     const response = await this.sendRequest('PATCH', url, { body: params });
     const data = await this.parseResponseBody<T>(response, parser);
@@ -156,7 +151,7 @@ export class Fetcher {
   async post<T>(
     url: string,
     params?: unknown,
-    parser?: ZodType<T, ZodTypeDef, unknown>,
+    parser?: ZodType<T>,
   ): Promise<ApiResponse<T>> {
     const response = await this.sendRequest('POST', url, { body: params });
     const data = await this.parseResponseBody<T>(response, parser);
@@ -196,7 +191,7 @@ export class Fetcher {
   async put<T>(
     url: string,
     params?: unknown,
-    parser?: ZodType<T, ZodTypeDef, unknown>,
+    parser?: ZodType<T>,
   ): Promise<ApiResponse<T>> {
     const response = await this.sendRequest('PUT', url, { body: params });
     const data = await this.parseResponseBody<T>(response, parser);

@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   ApiClient,
   CreateOrUpdateDiveSiteReviewDTO,
@@ -7,6 +5,7 @@ import {
   ListDiveSiteReviewsParamsDTO,
   SortOrder,
 } from '../../src';
+import mockFetch from '../fetch-mock';
 
 const SiteId = '387ce3cf-44cf-426b-9f82-33fb529587df';
 const ReviewId = '4b8c46d0-d748-461d-aebd-bce739c10240';

@@ -1,5 +1,4 @@
-import { BinaryLike, createHash } from 'crypto';
-import mockFetch from 'fetch-mock-jest';
+import { createHash } from 'crypto';
 import { readFile } from 'fs/promises';
 import { resolve } from 'path';
 
@@ -19,6 +18,7 @@ import {
   WeightUnit,
 } from '../../src';
 import { UserProfilesApiClient } from '../../src/client/user-profiles';
+import mockFetch from '../fetch-mock';
 import { BasicUser } from '../fixtures/users';
 
 const TestURLs: ListAvatarURLsResponseDTO = {
@@ -120,11 +120,7 @@ describe('User profiles API client', () => {
       fileReader.readAsArrayBuffer(file);
       fileReader.onloadend = () => {
         const md5 = createHash('md5')
-          .update(
-            Buffer.from(
-              fileReader.result as ArrayBuffer,
-            ) as unknown as BinaryLike,
-          )
+          .update(Buffer.from(fileReader.result as ArrayBuffer))
           .digest('hex');
         expect(md5).toMatchSnapshot();
         resolve();
@@ -158,11 +154,7 @@ describe('User profiles API client', () => {
       fileReader.readAsArrayBuffer(file);
       fileReader.onloadend = () => {
         const md5 = createHash('md5')
-          .update(
-            Buffer.from(
-              fileReader.result as ArrayBuffer,
-            ) as unknown as BinaryLike,
-          )
+          .update(Buffer.from(fileReader.result as ArrayBuffer))
           .digest('hex');
         expect(md5).toMatchSnapshot();
         resolve();

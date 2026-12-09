@@ -1,6 +1,5 @@
-import mockFetch from 'fetch-mock-jest';
-
 import { AccountTier, ApiClient } from '../../src';
+import mockFetch from '../fetch-mock';
 
 const Memberships = [
   {

@@ -138,13 +138,12 @@ export const GpsCoordinatesSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'Must be in the format "<lat>,<lon>"',
-        path: ctx.path,
       });
       validation.error.issues.forEach((issue) => {
         ctx.addIssue({
           code: 'custom',
           message: issue.message,
-          path: [...ctx.path, ...issue.path],
+          path: issue.path,
         });
       });
     }
@@ -197,13 +196,12 @@ export const RatingRangeSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'Must be in the format "<min-rating>,<max-rating>"',
-        path: ctx.path,
       });
       validation.error.issues.forEach((issue) => {
         ctx.addIssue({
           code: 'custom',
           message: issue.message,
-          path: [...ctx.path, ...issue.path],
+          path: issue.path,
         });
       });
     }

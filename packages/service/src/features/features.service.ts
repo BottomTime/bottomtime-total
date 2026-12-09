@@ -1,8 +1,7 @@
 import { Feature } from '@bottomtime/common';
 
+import { User as ConfigCatUser, IConfigCatClient } from '@configcat/sdk';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-
-import { User as ConfigCatUser, IConfigCatClient } from 'configcat-node';
 
 import { ConfigCatClient } from '../dependencies';
 import { User } from '../users';

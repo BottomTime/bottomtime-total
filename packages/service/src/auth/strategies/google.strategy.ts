@@ -20,8 +20,8 @@ export class GoogleAuthGuard extends AuthGuard('google') {}
 export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
   constructor(@Inject(OAuthService) private readonly oauth: OAuthService) {
     super({
-      clientID: Config.google.clientId,
-      clientSecret: Config.google.clientSecret,
+      clientID: Config.google.clientId ?? '',
+      clientSecret: Config.google.clientSecret ?? '',
       callbackURL: new URL(
         '/api/auth/google/callback',
         Config.baseUrl,

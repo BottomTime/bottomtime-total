@@ -1,6 +1,7 @@
 import { Feature } from '@bottomtime/common';
 
-import { User as ConfigCatUser, IConfigCatClient } from 'configcat-common';
+import { User as ConfigCatUser, IConfigCatClient } from '@configcat/sdk';
+
 import { InjectionKey, Reactive, inject, reactive } from 'vue';
 
 import { useLogger } from './logger';
@@ -34,24 +35,22 @@ export function useFeatureToggle(feature: Feature<boolean>): FeatureValue {
     ? new ConfigCatUser(currentUser.user.id, currentUser.user.email)
     : undefined;
 
-  client
-    .getValueAsync(feature.key, feature.defaultValue, user)
-    .then((flag) => {
-      instance.value = flag;
-    })
-    .catch((err) => {
-      log.error(err);
-    })
-    .finally(() => {
+  const refresh = async () => {
+    try {
+      instance.value = await client.getValueAsync(
+        feature.key,
+        feature.defaultValue,
+        user,
+      );
+    } catch (err) {
+      log.error(err instanceof Error ? err : new Error(String(err)));
+    } finally {
       instance.isLoading = false;
-    });
-
-  client.on('configChanged', (newConfig) => {
-    const newValue = newConfig.settings[feature.key]?.value;
-    if (newValue !== undefined) {
-      instance.value = newValue as boolean;
     }
-  });
+  };
+
+  void refresh();
+  client.on('configChanged', refresh);
 
   return instance;
 }

@@ -91,7 +91,7 @@ const breadcrumbs: Breadcrumb[] = [
   },
 ];
 
-function authorizer(user?: UserDTO): boolean {
+function authorizer(user: UserDTO | null): boolean {
   if (typeof route.params.username !== 'string') return false;
   if (!user) return false;
   if (user.role === UserRole.Admin) return true;

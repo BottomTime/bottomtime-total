@@ -1,5 +1,4 @@
-import { BinaryLike, createHash } from 'crypto';
-import mockFetch from 'fetch-mock-jest';
+import { createHash } from 'crypto';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -21,6 +20,7 @@ import {
 } from '../../src';
 import { Fetcher } from '../../src/client';
 import { OperatorsApiClient } from '../../src/client/operators';
+import mockFetch from '../fetch-mock';
 import TestData from '../fixtures/dive-operator-search-results.json';
 import TestDiveSites from '../fixtures/dive-sites-search-results.json';
 
@@ -383,7 +383,7 @@ describe('Operators API client', () => {
     const message = 'nope';
     mockFetch.post(
       {
-        url: ``,
+        url: `/api/operators/${TestKey}/verify`,
         body: {
           verified,
           message,
@@ -434,11 +434,7 @@ describe('Operators API client', () => {
       fileReader.readAsArrayBuffer(file);
       fileReader.onloadend = () => {
         const md5 = createHash('md5')
-          .update(
-            Buffer.from(
-              fileReader.result as ArrayBuffer,
-            ) as unknown as BinaryLike,
-          )
+          .update(Buffer.from(fileReader.result as ArrayBuffer))
           .digest('hex');
         expect(md5).toMatchSnapshot();
         resolve();

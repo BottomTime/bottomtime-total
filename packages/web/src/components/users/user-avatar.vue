@@ -65,7 +65,6 @@
 </template>
 
 <script setup lang="ts">
-/* eslint-disable deprecation/deprecation */
 import {
   AccountTier,
   AvatarSize,

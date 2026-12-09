@@ -1,5 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 /* eslint-disable no-undef */
+const plugin = require('tailwindcss/plugin');
+
+const emailClientVariants = plugin(({ addVariant }) => {
+  addVariant('ogsc', '[data-ogsc] &');
+  addVariant('ogsb', '[data-ogsb] &');
+  addVariant('gmail', 'u + .body &');
+  addVariant('gmail-android', 'div > u + .body &');
+  addVariant('apple-mail', '.Singleton &');
+  addVariant(
+    'ios',
+    '@supports (-webkit-overflow-scrolling:touch) and (color:#ffff)',
+  );
+  addVariant(
+    'ios-15',
+    '@supports (-webkit-overflow-scrolling:touch) and (aspect-ratio: 1 / 1)',
+  );
+  addVariant('ox', '&[class^="ox-"]');
+});
 
 module.exports = {
   theme: {
@@ -198,6 +216,6 @@ module.exports = {
   plugins: [
     require('tailwindcss-mso'),
     require('tailwindcss-box-shadow'),
-    require('tailwindcss-email-variants'),
+    emailClientVariants,
   ],
 };

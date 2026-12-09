@@ -1,5 +1,6 @@
-FROM node:23-alpine AS base
-RUN corepack enable
+FROM node:26.14.0-alpine AS base
+RUN npm install --global corepack@latest \
+    && corepack enable
 
 FROM base AS build
 

@@ -7,6 +7,9 @@
   "author": "Chris Carleton <mrchriscarleton@gmail.com>",
   "license": "MIT",
   "private": true,
+  "engines": {
+    "node": ">=26.14.0 <27"
+  },
   "scripts": {
     "build": "lerna run build",
     "clean": "lerna run clean",
@@ -15,19 +18,38 @@
     "prepare": "husky install && lerna run prepare",
     "test": "lerna run test"
   },
+  "resolutions": {
+    "@babel/core": "7.29.17",
+    "@babel/helpers": "7.29.17",
+    "@babel/runtime": "7.29.17",
+    "decode-uri-component": "0.5.1",
+    "glob": "15.0.3",
+    "linkify-it": "6.1.0",
+    "markdown-it": "15.0.3",
+    "minimatch": "11.0.12",
+    "multer": "2.5.0",
+    "rimraf": "4.4.1",
+    "semver": "7.8.6",
+    "serialize-javascript": "7.1.5",
+    "tar": "8.1.5",
+    "tmp": "0.2.7",
+    "ws": "8.23.1"
+  },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@trivago/prettier-plugin-sort-imports": "^4.3.0",
-    "@typescript-eslint/eslint-plugin": "^6.19.1",
-    "@typescript-eslint/parser": "^7.14.1",
-    "eslint": "^8.56.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-deprecation": "^2.0.0",
-    "eslint-plugin-vue": "^9.20.1",
-    "husky": "^8.0.3",
-    "lerna": "^8.1.6",
-    "lint-staged": "^13.1.1",
-    "prettier": "^2.8.4",
-    "typescript": "^5.0.4"
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lerna": "^10.1.3",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "typescript": "5.9.3",
+    "vue-eslint-parser": "^10.5.1"
   },
   "lint-staged": {
     "**/*.{tf,tfvars}": "terraform fmt",

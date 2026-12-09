@@ -20,7 +20,7 @@ const breadcrumbs: Breadcrumb[] = [
   { label: 'Users', active: true },
 ];
 
-function authorizer(user?: UserDTO): boolean {
+function authorizer(user: UserDTO | null): boolean {
   return user?.role === UserRole.Admin;
 }
 </script>

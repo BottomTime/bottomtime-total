@@ -1,6 +1,9 @@
 import { INestApplication } from '@nestjs/common';
-import { HttpAdapterHost, NestFactory } from '@nestjs/core';
-import { NestExpressApplication } from '@nestjs/platform-express';
+import { HttpAdapterHost, IEntryNestModule, NestFactory } from '@nestjs/core';
+import {
+  ExpressAdapter,
+  NestExpressApplication,
+} from '@nestjs/platform-express';
 
 import Logger from 'bunyan';
 
@@ -10,7 +13,7 @@ import { EdgeAuthGuard } from './edge-auth.guard';
 import { GlobalErrorFilter } from './global-error-filter';
 
 export async function createApp(
-  rootModule: unknown,
+  rootModule: IEntryNestModule,
   logger: Logger,
 ): Promise<INestApplication> {
   const logService = new BunyanLoggerService(logger);
@@ -19,7 +22,10 @@ export async function createApp(
   const app = await NestFactory.create<NestExpressApplication>(rootModule, {
     cors: {
       // TODO: Limit domains.
-      origin: (_origin, cb) => {
+      origin: (
+        _origin: string | undefined,
+        cb: (error: Error | null, allow?: boolean) => void,
+      ) => {
         cb(null, true);
       },
       credentials: true,
@@ -30,7 +36,8 @@ export async function createApp(
 
   // Increase maximum supported size of JSON request bodies to 1MB.
   // This allows larger requests to import dive computer data to not be limited too much.
-  app.useBodyParser('json', { limit: '1mb' });
+  const adapter = app.getHttpAdapter() as ExpressAdapter;
+  adapter.useBodyParser('json', true, { limit: '1mb' });
 
   // Add JWT authentication and Edge Auth for protected environments.
   app.useGlobalGuards(new EdgeAuthGuard(), new JwtOrAnonAuthGuard());

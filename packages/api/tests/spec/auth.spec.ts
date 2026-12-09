@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   ErrorResponseDTO,
   Fetcher,
@@ -8,6 +6,7 @@ import {
   UserRole,
 } from '../../src';
 import { AuthApiClient } from '../../src/client/auth';
+import mockFetch from '../fetch-mock';
 import { BasicUser } from '../fixtures/users';
 
 describe('Auth API client', () => {

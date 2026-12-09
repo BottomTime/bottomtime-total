@@ -1,4 +1,5 @@
-import { SentMessageInfo, createTransport } from 'nodemailer';
+import { SendMailOptions, Transporter, createTransport } from 'nodemailer';
+import SMTPTransport from 'nodemailer/lib/smtp-transport';
 
 import { createMailClient } from '../../src/service/email';
 
@@ -13,17 +14,17 @@ describe('Nodemailer Client', () => {
     const body =
       '<html><head><title>Hi!</title></head><body><p>What is up?</p></body></html>';
 
-    const transport = createTransport({
-      host: 'smtp.mail.org',
-    });
-    const spy = jest
-      .spyOn(transport, 'sendMail')
-      .mockResolvedValue({} as SentMessageInfo);
+    const sendMail = jest
+      .fn<Promise<SMTPTransport.SentMessageInfo>, [SendMailOptions]>()
+      .mockResolvedValue({} as SMTPTransport.SentMessageInfo);
+    const transport = {
+      sendMail,
+    } as unknown as Transporter<SMTPTransport.SentMessageInfo>;
 
     const client = createMailClient(transport, from, replyTo);
     await client.sendMail({ to, cc, bcc }, subject, body);
 
-    expect(spy).toHaveBeenCalledWith({
+    expect(sendMail).toHaveBeenCalledWith({
       from,
       replyTo,
       bcc: 'spy-stuff@nsa.gov',

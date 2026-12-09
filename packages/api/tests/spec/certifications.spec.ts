@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   AgencyDTO,
   CreateOrUpdateAgencyDTO,
@@ -8,6 +6,7 @@ import {
   ProfessionalAssociationDTO,
 } from '../../src';
 import { CertificationsApiClient } from '../../src/client/certifications';
+import mockFetch from '../fetch-mock';
 import { TestAgencies } from '../fixtures/agencies';
 import { TestAssociations } from '../fixtures/professional-associations';
 

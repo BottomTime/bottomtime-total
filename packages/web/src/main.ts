@@ -1,9 +1,8 @@
 import { ApiClient } from '@bottomtime/api';
 
+import { IConfigCatClient, PollingMode, getClient } from '@configcat/sdk';
 import '@stripe/stripe-js';
 
-import { IConfigCatClient, PollingMode } from 'configcat-common';
-import { getClient } from 'configcat-js-ssr';
 import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 
