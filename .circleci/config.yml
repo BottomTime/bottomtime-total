@@ -6,7 +6,7 @@ orbs:
 commands:
   yarn_install:
     steps:
-      - run: mkdir -p ~/bin && corepack enable --install-directory ~/bin
+      - run: mkdir -p ~/bin && npx --yes corepack@latest enable --install-directory ~/bin
       - restore_cache:
           keys:
             - bt-modules-{{ checksum "yarn.lock" }}
