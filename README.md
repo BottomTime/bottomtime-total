@@ -41,10 +41,9 @@ nvm use
 
 ### Yarn
 
-Once you have Node.js installed, install Corepack to activate the Yarn version declared by this project:
+Once you have Node.js installed, enable Corepack to activate the Yarn version declared by this project:
 
 ```bash
-npm install --global corepack@latest
 corepack enable
 ```
 

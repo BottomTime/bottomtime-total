@@ -1,7 +1,6 @@
 # Base image running AWS Lambda Runtime Interface Client (RIC)
 FROM public.ecr.aws/lambda/nodejs:26 AS base
-RUN npm install --global corepack@latest \
-    && corepack enable
+RUN corepack enable
 
 FROM base AS build
 
