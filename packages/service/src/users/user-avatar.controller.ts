@@ -235,8 +235,11 @@ export class UserAvatarController {
     if (file.mimeType) res.type(file.mimeType);
 
     this.log.debug(`Streaming file "${filePath}" to client...`);
-    for await (const chunk of file.content) {
-      res.write(chunk);
+    const reader = file.content.getReader();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      res.write(value);
     }
 
     res.end();

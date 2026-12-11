@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   ApiClient,
   CreateOrUpdateOperatorReviewDTO,
@@ -9,6 +7,7 @@ import {
   OperatorReviewSortBy,
   SortOrder,
 } from '../../src';
+import mockFetch from '../fetch-mock';
 
 const OperatorKey = 'best-operator';
 const Reviews: OperatorReviewDTO[] = [

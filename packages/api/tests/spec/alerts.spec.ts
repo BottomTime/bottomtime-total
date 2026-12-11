@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   AlertDTO,
   CreateOrUpdateAlertParamsDTO,
@@ -7,6 +5,7 @@ import {
 } from '../../src';
 import { AlertsApiClient } from '../../src/client/alerts';
 import { Fetcher } from '../../src/client/fetcher';
+import mockFetch from '../fetch-mock';
 
 const AlertData: AlertDTO[] = [
   {

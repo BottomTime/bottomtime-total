@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   ApiList,
   FriendDTO,
@@ -14,6 +12,7 @@ import {
 } from '../../src';
 import { Fetcher } from '../../src/client/fetcher';
 import { FriendsApiClient } from '../../src/client/friends';
+import mockFetch from '../fetch-mock';
 import FriendRequestTestData from '../fixtures/friend-requests-search-results.json';
 import FriendTestData from '../fixtures/friends-search-results.json';
 

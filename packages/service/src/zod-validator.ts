@@ -5,13 +5,13 @@ import {
   PipeTransform,
 } from '@nestjs/common';
 
-import { ZodType, ZodTypeDef } from 'zod';
+import { ZodType } from 'zod';
 
 @Injectable()
 export class ZodValidator<T> implements PipeTransform {
   private readonly log = new Logger(ZodValidator.name);
 
-  constructor(private readonly zodSchema: ZodType<T, ZodTypeDef, unknown>) {}
+  constructor(private readonly zodSchema: ZodType<T>) {}
 
   transform(value: unknown): T {
     this.log.verbose('Validating raw object:', value);
@@ -23,7 +23,7 @@ export class ZodValidator<T> implements PipeTransform {
 export class ZodParamValidator<T> implements PipeTransform {
   private readonly log = new Logger(ZodParamValidator.name);
 
-  constructor(private readonly zodSchema: ZodType<T, ZodTypeDef, unknown>) {}
+  constructor(private readonly zodSchema: ZodType<T>) {}
 
   transform(value: unknown): T {
     this.log.verbose('Validating raw object:', value);
@@ -41,10 +41,10 @@ export class ZodParamValidator<T> implements PipeTransform {
   }
 }
 
-export function bodyValidator<T>(zodSchema: ZodType<T, ZodTypeDef, unknown>) {
+export function bodyValidator<T>(zodSchema: ZodType<T>) {
   return new ZodValidator(zodSchema);
 }
 
-export function paramValidator<T>(zodSchema: ZodType<T, ZodTypeDef, unknown>) {
+export function paramValidator<T>(zodSchema: ZodType<T>) {
   return new ZodParamValidator(zodSchema);
 }

@@ -230,8 +230,13 @@ export class OperatorLogoController {
     if (file.mimeType) res.type(file.mimeType);
 
     this.log.debug(`Streaming file "${filePath}" to client...`);
-    for await (const chunk of file.content) {
-      res.write(chunk);
+    const reader = file.content.getReader();
+    for (
+      let chunk = await reader.read();
+      !chunk.done;
+      chunk = await reader.read()
+    ) {
+      res.write(chunk.value);
     }
 
     res.end();

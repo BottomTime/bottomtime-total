@@ -8,7 +8,7 @@ import {
   SettingKeyValue,
   SettingTypeOf,
   SettingValue,
-} from 'configcat-node';
+} from '@configcat/sdk';
 
 export type FeatureFlagsMap = Record<string, boolean | string | number | null>;
 
@@ -124,8 +124,7 @@ export class ConfigCatClientMock implements IConfigCatClient {
     return this;
   }
 
-  /* eslint-disable-next-line @typescript-eslint/ban-types */
-  listeners(): Function[] {
+  listeners(): Array<(...args: unknown[]) => unknown> {
     throw new Error('Method not implemented.');
   }
   listenerCount(): number {

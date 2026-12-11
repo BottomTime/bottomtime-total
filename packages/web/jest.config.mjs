@@ -171,13 +171,17 @@ export default {
   // A map from regular expressions to paths to transformers
   transform: {
     '^.+\\.ts$': ['ts-jest', { tsconfig: './tests/tsconfig.json' }],
+    '^.+\\.js$': [
+      'babel-jest',
+      { presets: [['@babel/preset-env', { targets: { node: 'current' } }]] },
+    ],
     '^.+\\.vue$': '@vue/vue3-jest',
     '^.+\\.css$': ['jest-transform-css', { modules: true }],
   },
 
   // An array of regexp pattern strings that are matched against all source file paths, matched files will skip transformation
   transformIgnorePatterns: [
-    '/node_modules/(?!vue-advanced-cropper)',
+    '/node_modules/(?!(@faker-js|vue-advanced-cropper))',
     '\\.pnp\\.[^\\/]+$',
   ],
 

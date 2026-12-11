@@ -103,7 +103,7 @@ const ConfigSchema = z
 
     // Edge authorization
     BT_EDGEAUTH_AUDIENCE: z.string().default('dev.bottomti.me'),
-    BT_EDGEAUTH_ENABLED: BooleanString.default('false'),
+    BT_EDGEAUTH_ENABLED: BooleanString.default(false),
     BT_EDGEAUTH_COOKIE_NAME: z.string().default('bottomtime.auth'),
     BT_EDGEAUTH_SESSION_SECRET: z
       .string()
@@ -137,7 +137,7 @@ const ConfigSchema = z
     BT_SESSION_SECRET: z
       .string()
       .default('va20e0egr0aA/x2UFmckWDy1MYxoaZTaA2M4LGFli5k='),
-    BT_SESSION_SECURE_COOKIE: BooleanString.default('false'),
+    BT_SESSION_SECURE_COOKIE: BooleanString.default(false),
     BT_SESSION_COOKIE_TTL: z.coerce
       .number()
       .int()
@@ -157,7 +157,7 @@ const ConfigSchema = z
     BT_LOG_LEVEL: LogLevelSchema.default('debug'),
     BT_PASSWORD_SALT_ROUNDS: z.coerce.number().int().min(1).default(15),
     BT_PORT: z.coerce.number().int().min(1).max(65535).default(4800),
-    BT_POSTGRES_REQUIRE_SSL: BooleanString.default('false'),
+    BT_POSTGRES_REQUIRE_SSL: BooleanString.default(false),
     BT_POSTGRES_URI: z
       .string()
       .default(

@@ -3,8 +3,6 @@
 This is the monorepo for the Bottom Time platform.
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/BottomTime/bottomtime-total/tree/master.svg?style=svg&circle-token=fcbae3dbe936da2e349f0f31929cfb2239ff2f29)](https://dl.circleci.com/status-badge/redirect/gh/BottomTime/bottomtime-total/tree/master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/6864b76f24d3ab0dc0e9/maintainability)](https://codeclimate.com/repos/644ace3578e41301035de81f/maintainability)
-[![Test Coverage](https://api.codeclimate.com/v1/badges/6864b76f24d3ab0dc0e9/test_coverage)](https://codeclimate.com/repos/644ace3578e41301035de81f/test_coverage)
 
 Documentation for the individual components can be found in their respective README files. Keep reading for instructions
 on first-time setup and running the platform locally.
@@ -28,25 +26,24 @@ It will make installing the other dependencies much easier.
 
 ### Node.js
 
-You'll need the [Node.js](https://nodejs.org/en) runtime to run the platform. The platform is currently built on Node v22.
+You'll need the [Node.js](https://nodejs.org/en) runtime to run the platform. The platform is currently built on Node v26.14.0.
 
 It is recommended that you use Node Version Manager ([NVM](https://github.com/nvm-sh/nvm#readme)) to manage your
 Node installations. It will allow you to have multiple versions of Node.js installed at once and easily switch
 between them.
 
-Once NVM is installed, you can simply run the following to install and activate Node.js v22.x
+Once NVM is installed, you can simply run the following to install and activate Node.js v26.14.0
 
 ```bash
-nvm install 22
-nvm use 22
+nvm install
+nvm use
 ```
 
 ### Yarn
 
-Once you have Node.js installed you'll need the Yarn package manager installed globally. Install with:
+Once you have Node.js installed, enable Corepack to activate the Yarn version declared by this project:
 
 ```bash
-npm i -g yarn
 corepack enable
 ```
 
@@ -190,7 +187,7 @@ The containers each expose one or more ports on your `localhost` that you can us
 When it comes time to upgrade to a newer version of Node.js updates will need to be made in the following places:
 
 - Update any instructions here in this and any other README.md files.
-- Update the CircleCI config file at `.circleci/config.yml`. Update all references to Node Docker images so that the project is being built on the correct version. Try to be precise with your version number. (I.e. `22.13` instead of just `22`).
+- Update the CircleCI config file at `.circleci/config.yml`. Update all references to Node Docker images so that the project is being built on the correct version. Use the exact version number from `.nvmrc`.
 - Update the Dockerfiles (`Dockerfile.*`) in the project root - ensure that they are being built with images using the correct version of Node.js.
 - Don't forget to upgrade your own local Node.js runtime: `nvm install <version> && nvm use <version>`
 

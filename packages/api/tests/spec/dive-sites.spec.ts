@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import { DiveSitesApiClient } from '../../src/client/dive-sites';
 import { Fetcher } from '../../src/client/fetcher';
 import {
@@ -12,6 +10,7 @@ import {
   SortOrder,
   WaterType,
 } from '../../src/types';
+import mockFetch from '../fetch-mock';
 import SearchResults from '../fixtures/dive-sites-search-results.json';
 import {
   DiveSiteWithFullProperties,

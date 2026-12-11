@@ -21,7 +21,8 @@
 </template>
 
 <script lang="ts" setup>
-import showdown from 'showdown';
+import DOMPurify from 'dompurify';
+import MarkdownIt from 'markdown-it';
 import { computed, nextTick, ref, watch } from 'vue';
 
 interface MarkdownViewerProps {
@@ -69,17 +70,19 @@ const bindings = Object.keys(classMap).map((key) => ({
   replace: `<${key} class="${classMap[key]}" $1>`,
 }));
 
-const converter = new showdown.Converter({
-  emoji: true,
-  extensions: [...bindings],
-  strikethrough: true,
-
-  // TODO: This needs work. It doesn't render correctly under Tailwind.
-  // tables: true,
-  // tasklists: true,
+const converter = new MarkdownIt({
+  html: true,
+  linkify: true,
+  typographer: true,
 });
 
-const html = computed(() => converter.makeHtml(markdown.value));
+const html = computed(() => {
+  const rendered = bindings.reduce(
+    (output, binding) => output.replace(binding.regex, binding.replace),
+    converter.render(markdown.value),
+  );
+  return DOMPurify.sanitize(rendered);
+});
 
 watch(
   markdown,

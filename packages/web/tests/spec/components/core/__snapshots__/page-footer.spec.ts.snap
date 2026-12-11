@@ -2,7 +2,7 @@
 
 exports[`Page Footer component will render correctly 1`] = `
 "<section class="font-content text-grey-700 dark:text-grey-200 text-center h-36 mt-8">
-  <p class="text-sm"> Copyright © Chris Carleton, 2025</p>
+  <p class="text-sm"> Copyright © Chris Carleton, 2026</p>
   <ul class="text-sm flex flex-wrap justify-center *:p-0.5">
     <li><a href="/privacy" class="">Privacy Policy</a></li>
     <li>|</li>

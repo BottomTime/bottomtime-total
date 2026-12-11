@@ -1,9 +1,9 @@
-import fetchMock from 'fetch-mock-jest';
 import qs from 'qs';
 
 import { HttpException } from '../../src/client/errors';
 import { Fetcher } from '../../src/client/fetcher';
 import { ErrorResponseDTO } from '../../src/types';
+import fetchMock from '../fetch-mock';
 
 describe('Fetcher class', () => {
   let fetcher: Fetcher;

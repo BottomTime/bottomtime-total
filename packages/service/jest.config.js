@@ -205,7 +205,7 @@ module.exports = {
   // Whether to use watchman for file crawling
   // watchman: true,
 
-  // Work-around for memory issues. Should be fixed in Node v22 when we switch.
+  // Recycle workers to keep memory use bounded during the service test suite.
   // See: https://jestjs.io/docs/configuration#workeridlememorylimit-numberstring
   workerIdleMemoryLimit: '600MB',
 };

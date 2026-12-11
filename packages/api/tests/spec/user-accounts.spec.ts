@@ -1,5 +1,3 @@
-import mockFetch from 'fetch-mock-jest';
-
 import {
   AccountTier,
   AdminSearchUsersParamsDTO,
@@ -13,6 +11,7 @@ import {
   UsersSortBy,
 } from '../../src';
 import { UserAccountsApiClient } from '../../src/client/user-accounts';
+import mockFetch from '../fetch-mock';
 import SearchResults from '../fixtures/user-search-results.json';
 import { BasicUser } from '../fixtures/users';
 
@@ -80,7 +79,7 @@ describe('User accounts API client', () => {
     });
 
     it('will URL-encode an email address', async () => {
-      mockFetch.head('api/users/test%40example.com', 404);
+      mockFetch.head('/api/users/test%40example.com', 404);
       await client.isUsernameOrEmailAvailable('test@example.com');
       expect(mockFetch.done()).toBe(true);
     });

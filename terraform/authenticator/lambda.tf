@@ -13,7 +13,7 @@ resource "aws_lambda_function" "authenticator" {
 
   description = "Bottom Time platform authenticator. Allows users to log into protected environements using AWS Cognito."
   handler     = "index.handler"
-  runtime     = "nodejs20.x"
+  runtime     = "nodejs26.x"
   timeout     = 15
 
   logging_config {

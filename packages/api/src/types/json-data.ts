@@ -9,8 +9,12 @@ type Json = Literal | { [key: string]: Json } | Json[];
 const TwoMegabytes = 2 * 1024 * 1024;
 
 export const JsonSchema: z.ZodType<Json> = z
-  .lazy(() =>
-    z.union([literalSchema, z.array(JsonSchema), z.record(JsonSchema)]),
+  .lazy((): z.ZodType<Json> =>
+    z.union([
+      literalSchema,
+      z.array(JsonSchema),
+      z.record(z.string(), JsonSchema),
+    ]),
   )
   .refine(
     (data) => {

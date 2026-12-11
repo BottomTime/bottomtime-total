@@ -1,4 +1,4 @@
-/* eslint-disable no-process-env, @typescript-eslint/no-var-requires */
+/* eslint-disable no-process-env */
 const NodemonPlugin = require('nodemon-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
@@ -27,9 +27,6 @@ module.exports = {
       src: path.resolve(__dirname, 'src'),
     },
     extensions: ['.ts', '.js'],
-    fallback: {
-      crypto: require.resolve('crypto-browserify'),
-    },
   },
   output: {
     filename: '[name].js',

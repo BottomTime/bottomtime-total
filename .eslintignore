@@ -1,7 +1,0 @@
-/packages/service/docs
-/packages/templates
-
-dist/
-coverage/
-node_modules/
-.eslintrc.js

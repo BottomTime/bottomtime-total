@@ -21,8 +21,8 @@ export class GithubAuthGuard extends AuthGuard('github') {}
 export class GithubStrategy extends PassportStrategy(Strategy, 'github') {
   constructor(@Inject(OAuthService) private readonly oauth: OAuthService) {
     super({
-      clientID: Config.github.clientId,
-      clientSecret: Config.github.clientSecret,
+      clientID: Config.github.clientId ?? '',
+      clientSecret: Config.github.clientSecret ?? '',
       callbackURL: new URL(
         '/api/auth/github/callback',
         Config.baseUrl,

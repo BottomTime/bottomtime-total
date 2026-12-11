@@ -1,6 +1,5 @@
+import { PollingMode, getClient } from '@configcat/sdk';
 import { Logger, Module } from '@nestjs/common';
-
-import { PollingMode, getClient } from 'configcat-node';
 
 import { Config } from '../config';
 
